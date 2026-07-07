@@ -9,6 +9,27 @@
 
 ---
 
+## ⚠️ MVP 声明
+
+当前 **v0.1.0 为最小可行产品 (MVP)**，核心目标是验证 PTY 持久化 + LLM Function Calling 技术链路的可行性。现有局限：
+
+- 人机交互较简陋（基于行读取的纯文本 REPL，无自动补全、无语法高亮）
+- 工具数量少（仅 5 个基础工具）
+- 无 Skill/Plugin 系统，Agent 能力扩展困难
+- 无流式输出、无多轮对话持久化
+
+**后续迭代方向**：
+
+| 方向 | 计划 |
+|------|------|
+| **人机交互** | TUI 图形界面 (ratatui)、自动补全、富文本渲染、分屏多会话视图 |
+| **工具生态** | 内置工具集扩充（文件读写、网络请求、进程管理）、MCP 协议支持 |
+| **Skill 系统** | 可插拔领域知识包（如 Linux 运维 Skill、数据库调优 Skill）、热加载 |
+| **交互增强** | 流式打字机输出、多轮对话历史持久化、会话快照导出 (asciinema) |
+| **安全沙箱** | landlock/seccomp 文件系统及网络访问限制 |
+
+---
+
 ## 架构
 
 ```
@@ -156,6 +177,15 @@ python3 -c "print(1+1)"
 | [anyhow](https://crates.io/crates/anyhow) | 错误处理 |
 | [tracing](https://crates.io/crates/tracing) | 结构化日志 |
 | [dotenvy](https://crates.io/crates/dotenvy) | `.env` 加载 |
+
+## 路线图
+
+详见上方 [MVP 声明](#️-mvp-声明) 中的迭代方向表。
+
+- **v0.1 (当前)**: PTY 生命周期管理、ANSI 清洗、OpenAI Function Calling
+- **v0.2**: TUI 界面 (ratatui)、流式输出、更多内置工具
+- **v0.3**: Skill/Plugin 系统、MCP 协议、安全沙箱
+- **v1.0**: 生产可用版本
 
 ## 许可
 
